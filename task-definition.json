@@ -1,0 +1,26 @@
+{
+  "family": "jdf-task-webcorp",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::410166766826:role/LabRole",
+  "containerDefinitions": [
+    {
+      "name": "jdf-webcorp-app-container",
+      "image": "410166766826.dkr.ecr.us-east-1.amazonaws.com/jdf-webcorp-app:v1",
+      "essential": true,
+      "user": "www-data",
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "APP_ENV", "value": "production" },
+        { "name": "DB_HOST", "value": "54.160.174.74" }
+      ]
+    }
+  ]
+}
